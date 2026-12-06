@@ -124,7 +124,7 @@
     trigger.addEventListener('click', event => {
       if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      opener = trigger.tabIndex >= 0 ? trigger : trigger.closest('.desk-item').querySelector('.caption-read');
+      opener = trigger;
       showPage(trigger.dataset.readPaper);
       reader.showModal();
     });

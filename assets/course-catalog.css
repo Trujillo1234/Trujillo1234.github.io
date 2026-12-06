@@ -31,3 +31,39 @@
 }
 
 .tt-document > .page .catalog { padding-inline: 0; }
+.directory section { margin: 1.8rem 0; }
+.directory-list { margin: 0; padding: 0; list-style: none; }
+.directory-list li { margin: 0; border-bottom: 1px solid var(--line); }
+.directory-list li:first-child { border-top: 1px solid var(--line); }
+.catalog .directory-list a { display: grid; grid-template-columns: 6rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1rem .35rem; text-decoration: none; }
+.directory-list a:hover, .directory-list a:focus-visible, .course-week summary:hover { background: #f0f2e9; }
+.directory-code, .directory-kind, .week-date { color: #4c5c60; font-size: .94rem; }
+.directory-title { color: var(--red); text-decoration: underline; text-underline-offset: .19em; font-weight: 600; }
+.catalog .course-about { margin: .6rem 0 1.35rem; }
+.course-about summary { width: fit-content; padding: .45rem 0; color: var(--blue); cursor: pointer; }
+.catalog .week-heading { margin: 1rem 0; }
+.course-week { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.course-week:last-of-type { border-bottom: 1px solid var(--line); }
+.course-week summary { display: grid; grid-template-columns: 1rem 4.3rem 1fr auto; align-items: baseline; column-gap: .6rem; padding: .9rem .25rem; color: var(--blue); cursor: pointer; }
+.course-week summary::-webkit-details-marker { display:none; }
+.course-week summary::before { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.17em) rotate(-45deg); }
+.course-week[open] summary::before { transform: translateY(-.25em) rotate(45deg); }
+.week-topic { font-weight: 600; }
+.week-content { padding: 0 .6rem 1rem 1.85rem; }
+.week-content .catalog-resources { border-top: 1px solid var(--line); padding-top: .65rem; }
+@media (max-width: 650px) {
+  .catalog .directory-list a { grid-template-columns: 1fr; gap: .12rem; }
+  .directory-title { font-size: 1.15rem; }
+  .course-week summary { grid-template-columns: .8rem 3.65rem 1fr; }
+  .week-date { grid-column: 3; }
+  .week-content { padding-left: .5rem; }
+}
+.catalog .module-directory { margin: .6rem 0; padding: 0; list-style: none; }
+.module-directory li { border-bottom: 1px solid var(--line); margin: 0; }
+.module-directory a { display: block; padding: .6rem .25rem; }
+.module-directory a:hover, .module-directory a:focus-visible { background: #f0f2e9; }
+.module-number { color: var(--blue); font-variant-numeric: tabular-nums; }
+.week-assignment { grid-column: 3; color: var(--muted); font-size: .9rem; }
+@media (max-width: 650px) {
+  .week-assignment { grid-column: 3; }
+}

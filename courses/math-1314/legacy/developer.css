@@ -52,3 +52,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+[data-reader="chapter"] .chapter-menu {
+  max-width: 42rem;
+  border-block: 1px solid var(--cr-rule, #d6d8cf);
+  padding: .55rem 0;
+  margin: .5rem 0 1.3rem;
+}
+[data-reader="chapter"] .chapter-menu summary {
+  cursor: pointer;
+  color: var(--cr-blue, #223d4d);
+  font-weight: 600;
+}
+[data-reader="chapter"] .chapter-menu ul { margin: .6rem 0 .3rem; padding-inline-start: 1.5rem; }
+[data-reader="chapter"] .chapter-menu a { color: var(--cr-rust, #98472f); text-underline-offset: .18em; }
+@media print {
+  .chapter-menu { display: none; }
+}

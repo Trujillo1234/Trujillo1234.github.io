@@ -1,0 +1,23 @@
+.algebra-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin: 1rem 0; }
+.algebra-unit { border-bottom: 1px solid var(--tt-rule); }
+.algebra-unit summary { padding: .72rem .12rem; cursor: pointer; color: var(--tt-blue); font-weight: 700; line-height: 1.4; }
+.algebra-unit summary::marker { color: var(--tt-rust); }
+.algebra-unit summary:hover { text-decoration: underline; text-underline-offset: .16em; }
+.algebra-unit .unit-number, .algebra-unit .lesson-number { font-variant-numeric: tabular-nums; }
+.algebra-unit .unit-description { margin: 0 0 .65rem; }
+.algebra-unit .unit-description::first-letter { text-transform: uppercase; }
+.algebra-unit .lesson-index { padding: 0; margin: .25rem 0; list-style: none; }
+.algebra-unit .lesson-index li { break-inside: avoid; margin: 0; padding: .15rem 0; }
+.algebra-unit .lesson-index a { display: inline-block; padding: .15rem 0; }
+.algebra-unit .lesson-number { color: var(--tt-ink); }
+.algebra-unit .unit-links { margin: .55rem 0 1rem; }
+@media (min-width: 44rem) {
+  .algebra-unit .lesson-index { columns: 2; column-gap: 2rem; }
+}
+@media print {
+  .algebra-shortcuts { display: none; }
+  .algebra-unit::details-content { display: contents; }
+}
+.algebra-gateway .unit-toggle { margin: 0 0 .6rem; color: var(--tt-rust); background: none; border: 0; font: inherit; padding: .4rem 0; text-decoration: underline; cursor: pointer; }
+.algebra-unit .lesson-index a { display: block; padding: .48rem .2rem; }
+.algebra-gateway :is(a, button, summary):focus-visible { outline: 2px solid var(--tt-blue); outline-offset: 2px; }

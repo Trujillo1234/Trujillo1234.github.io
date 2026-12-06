@@ -6,9 +6,10 @@
   <title>Timothy Trujillo · Mathematics</title>
   <meta name="description" content="Timothy Trujillo, mathematician working in logic, set theory, and ultrafilters. Full current academic CV.">
   <link rel="stylesheet" href="assets/home.css">
-  <script defer src="assets/desk-poses.js"></script>
   
   <link rel="stylesheet" href="assets/site-shell.css">
+  <link rel="stylesheet" href="assets/worktable.css">
+  <script defer src="assets/worktable.js"></script>
 </head>
 <body>
   <a class="tt-skip" href="#main">Skip to content</a>
@@ -35,16 +36,34 @@
         </p>
         <div class="contact"><a href="assets/docs/timothy-trujillo-full-cv.pdf">Full Academic CV <small>(PDF)</small></a><a href="mailto:du.timothy.trujillo@gmail.com">du.timothy.trujillo@gmail.com</a></div>
       </div>
-      <div class="worktable" role="navigation" aria-label="Explore the worktable">
-        <div class="desk-plane">
-          <img src="assets/img/desk/rest.webp" width="1440" height="978" alt="">
-          <div class="desk-poses" aria-hidden="true" hidden></div>
-          <a class="desk-link sheet" data-poses="assets/img/desk/papers.webp" href="research/index.html"><span>Research</span></a>
-          <a class="desk-link slate" data-poses="assets/img/desk/talks.webp" href="research/presentations/index.html"><span>Talks &amp; slides</span></a>
-          <a class="desk-link books" data-poses="assets/img/desk/courses.webp" href="courses/index.html"><span>Courses</span></a>
-          <a class="desk-link notebook" data-poses="assets/img/desk/students.webp" href="research/undergraduate/index.html"><span>Student research</span></a>
+      <div class="worktable" role="navigation" aria-label="Explore the mathematics worktable" data-worktable>
+        <div class="desk-scene">
+          <picture><source type="image/webp" srcset="assets/img/desk-photo/worktable.webp"><img width="1440" height="978" src="assets/img/desk-photo/worktable.jpg" alt="A clipped dissertation and the Ellentuck space lecture slate stand behind two mathematics books and a clipped student paper. A bookcase sits beyond the desk."></picture>
+          <canvas width="1440" height="978" aria-hidden="true"></canvas>
+          <div class="desk-item" data-object="papers" style="--lx:34.951%;--ly:39.934%"><a class="desk-hot" href="assets/docs/trujillo-dissertation.pdf#page=51" data-piece="papers" data-read-paper="papers" aria-label="Read dissertation page 40" aria-hidden="true" tabindex="-1" style="left:19.034%;top:10.471%;width:30.561%;height:42.818%;clip-path:polygon(0.00% 83.11%, 72.12% 100.00%, 100.00% 11.32%, 30.62% 0.00%)"></a><span class="desk-caption"><a class="caption-name" href="research/index.html">Research</a><a class="caption-read" href="assets/docs/trujillo-dissertation.pdf#page=51" data-read-paper="papers" aria-label="Read dissertation page 40">Read page</a></span></div> <div class="desk-item" data-object="talks" style="--lx:71.897%;--ly:56.831%"><a class="desk-hot" href="research/presentations/index.html" data-piece="talks" aria-label="Talks &amp; slides" aria-hidden="true" tabindex="-1" style="left:51.655%;top:17.573%;width:39.516%;height:44.484%;clip-path:polygon(0.00% 84.81%, 94.39% 100.00%, 100.00% 9.82%, 11.77% 0.00%)"></a><span class="desk-caption"><a class="caption-name" href="research/presentations/index.html">Talks &amp; slides</a></span></div> <div class="desk-item" data-object="courses" style="--lx:19.485%;--ly:70.122%"><a class="desk-hot" href="courses/index.html" data-piece="courses" aria-label="Courses" aria-hidden="true" tabindex="-1" style="left:1.571%;top:36.753%;width:37.497%;height:39.181%;clip-path:polygon(0.00% 45.19%, 2.10% 65.79%, 4.71% 77.05%, 45.71% 97.97%, 52.41% 100.00%, 97.84% 45.43%, 100.00% 17.47%, 51.94% 0.00%)"></a><span class="desk-caption"><a class="caption-name" href="courses/index.html">Courses</a></span></div> <div class="desk-item" data-object="students" style="--lx:64.666%;--ly:85.673%"><a class="desk-hot" href="assets/docs/collins-polynomial-integration.pdf#page=1" data-piece="students" data-read-paper="students" aria-label="Read Nathan Collins’s paper" aria-hidden="true" tabindex="-1" style="left:48.101%;top:57.888%;width:28.585%;height:31.215%;clip-path:polygon(0.00% 91.37%, 99.29% 100.00%, 100.00% 8.84%, 16.92% 0.00%)"></a><span class="desk-caption"><a class="caption-name" href="research/undergraduate/index.html">Student research</a><a class="caption-read" href="assets/docs/collins-polynomial-integration.pdf#page=1" data-read-paper="students" aria-label="Read Nathan Collins’s paper">Read page</a></span></div>
         </div>
       </div>
+      <dialog class="paper-reader" aria-labelledby="paper-title" aria-describedby="paper-byline">
+        <div class="reader-head">
+          <div><p id="paper-byline"></p><h2 id="paper-title"></h2></div>
+          <button type="button" class="reader-close" aria-label="Close reading view" autofocus>Close</button>
+        </div>
+        <div class="reader-tools">
+          <div role="group" aria-label="Choose a paper" class="paper-choice">
+            <button type="button" data-document="papers" aria-pressed="true">Dissertation</button>
+            <button type="button" data-document="students" aria-pressed="false">Student paper</button>
+          </div>
+          <div class="reader-actions">
+            <div role="group" aria-label="Page magnification" class="paper-zoom">
+              <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+              <output aria-label="Zoom level">100%</output>
+              <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+            </div>
+            <a class="reader-pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+        </div>
+        <div class="reader-scroll" tabindex="0" aria-label="Manuscript page"><div class="reader-sheet"><img alt=""></div></div>
+      </dialog>
     </section>
     <div class="reading"><div><section><h2>Mathematics</h2><p>
           My initial mathematical training was in analysis and topology, and my doctoral

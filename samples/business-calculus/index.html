@@ -2537,10 +2537,10 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
 <div id="ptx-read-aloud-player" hidden role="group" aria-label="Read aloud" data-state="idle">
 <div class="read-aloud-buttons">
 <button id="ptx-read-aloud-prev" type="button" title="Previous sentence" aria-label="Previous sentence">◀</button>
-<button id="ptx-read-aloud-toggle" type="button" title="Play" aria-pressed="false"><span class="ptx-read-aloud-icon-play">Play</span><span class="ptx-read-aloud-icon-pause">Pause</span></button>
+<button id="ptx-read-aloud-toggle" type="button" title="Play" aria-label="Play" aria-pressed="false"><span class="ptx-read-aloud-icon-play">Play</span><span class="ptx-read-aloud-icon-pause">Pause</span></button>
 <button id="ptx-read-aloud-next" type="button" title="Next sentence" aria-label="Next sentence">▶</button>
 <button id="ptx-read-aloud-settings-button" type="button" title="Reading settings" aria-haspopup="dialog">Settings</button>
-</div><p id="read-aloud-sentence">Press Play to read this chapter, or click a paragraph while the player is open.</p>
+</div><span id="read-aloud-status" role="status" style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span><p id="read-aloud-sentence">Press Play to read this chapter, or click a paragraph while the player is open.</p>
 </div>
 <button id="ptx-read-aloud-button" type="button" aria-controls="ptx-read-aloud-player" aria-expanded="false" title="Read aloud">Read aloud</button>
 </div>
@@ -2827,10 +2827,12 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       const timer = setTimeout(() => finish(readMathSpeech(el)), timeoutMs);
     });
   }
-  async function collect(root, opts = {}) {
+  function collect(root, opts = {}) {
     const strings = opts.strings || {};
     const mathTimeoutMs = opts.mathTimeoutMs || 3e3;
-    await whenMathTypeset();
+    if (window.MathJax && !opts.typesetReady) {
+      return whenMathTypeset().then(() => collect(root, { ...opts, typesetReady: true }));
+    }
     const blocks = [];
     const pendingMath = [];
     let current = null;
@@ -2961,20 +2963,18 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       runestone: false
     });
     flush();
-    let fallbackCount = 0;
-    await Promise.all(
-      pendingMath.map(async (token) => {
-        const speech = await resolveMathSpeech(token.el, mathTimeoutMs);
-        if (!speech) fallbackCount++;
-        token.speech = speech || strings["read-aloud-equation-fallback"] || "equation";
-      })
-    );
-    if (fallbackCount) {
-      console.warn(
-        `PreTeXt read-aloud: no MathJax speech text for ${fallbackCount} of ${pendingMath.length} expression(s); reading the fallback instead. Run PTXReadAloud.debugMath() to see what MathJax produced.`
-      );
+    const fallback = strings["read-aloud-equation-fallback"] || "equation";
+    const waits = [];
+    for (const token of pendingMath) {
+      const speech = readMathSpeech(token.el);
+      // This book ships pre-rendered KaTeX with speech labels. Keep the
+      // initial speak() in the tap handler; iOS can reject deferred speech.
+      if (speech || !window.MathJax) token.speech = speech || fallback;
+      else waits.push(resolveMathSpeech(token.el, mathTimeoutMs).then(value => {
+        token.speech = value || fallback;
+      }));
     }
-    return blocks;
+    return waits.length ? Promise.all(waits).then(() => blocks) : blocks;
   }
 
   // ../../js/src/read-aloud/segmenter.js
@@ -3246,6 +3246,9 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       });
       this.onState = opts.onState || (() => {
       });
+      this.onError = opts.onError || (() => {});
+      this.startTimer = null;
+      this.currentUtterance = null;
       this.onEnded = opts.onEnded || (() => {
       });
       this.describeBlock = opts.describeBlock || (() => null);
@@ -3260,7 +3263,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       this.rate = 1;
       this.lang = null;
       this.generation = 0;
-      this.nativePause = !/Android/i.test(navigator.userAgent);
+      this.nativePause = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     }
     setPlan(plan, blocks) {
       this.stop();
@@ -3299,24 +3302,44 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     playFrom(index) {
       if (!this.plan.length) return;
       this.generation++;
-      this.synth.cancel();
+      this._cancelCurrent();
       this.index = Math.max(0, Math.min(index, this.plan.length - 1));
       this._setState("speaking");
       this._speakCurrent();
+    }
+    _cancelCurrent() {
+      clearTimeout(this.startTimer);
+      this.currentUtterance = null;
+      if (this.synth.speaking || this.synth.pending || this.synth.paused) {
+        this.synth.cancel();
+        if (this.synth.paused) this.synth.resume();
+      }
     }
     _speakCurrent() {
       const item = this.plan[this.index];
       const generation = this.generation;
       const utterance = new SpeechSynthesisUtterance(item.text);
+      this.currentUtterance = utterance;
+      const active = () => generation === this.generation && this.currentUtterance === utterance;
+      const fail = (error) => {
+        if (!active()) return;
+        this.generation++;
+        this._cancelCurrent();
+        this._setState("idle");
+        this.onError(error);
+      };
       if (this.voice) utterance.voice = this.voice;
       if (this.lang) utterance.lang = this.lang;
       utterance.rate = this.rate;
       utterance.onstart = () => {
-        if (generation !== this.generation) return;
+        if (!active()) return;
+        clearTimeout(this.startTimer);
         this.onUtterance(this.index, item);
       };
       const advance = () => {
-        if (generation !== this.generation) return;
+        if (!active()) return;
+        clearTimeout(this.startTimer);
+        this.currentUtterance = null;
         const next = this._nextIndex();
         if (next >= 0) {
           this.index = next;
@@ -3327,15 +3350,9 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         }
       };
       utterance.onend = advance;
-      utterance.onerror = (e) => {
-        if (e.error === "canceled" || e.error === "interrupted") return;
-        if (e.error === "not-allowed") {
-          this._setState("idle");
-          return;
-        }
-        advance();
-      };
-      this.synth.speak(utterance);
+      utterance.onerror = (e) => fail(e.error);
+      this.startTimer = setTimeout(() => fail("no-start"), 8000);
+      try { this.synth.speak(utterance); } catch (_) { fail("unavailable"); }
     }
     /**
      * Speak one string outside the plan, then call `done` — exactly once.
@@ -3374,7 +3391,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         this.synth.pause();
       } else {
         this.generation++;
-        this.synth.cancel();
+        this._cancelCurrent();
       }
       this._setState("paused");
     }
@@ -3404,7 +3421,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }
     stop() {
       this.generation++;
-      this.synth.cancel();
+      this._cancelCurrent();
       this._setState("idle");
     }
     next() {
@@ -3642,6 +3659,26 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
   };
 
   // ../../js/src/read-aloud/settings.js
+  // In-app previews and local files may restrict web storage.
+  const memoryPreferences = new Map();
+  function preferences(name) {
+    return {
+      getItem(key) {
+        try { return window[name].getItem(key); }
+        catch (_) { return memoryPreferences.get(name + key) ?? null; }
+      },
+      setItem(key, value) {
+        try { window[name].setItem(key, value); }
+        catch (_) { memoryPreferences.set(name + key, String(value)); }
+      },
+      removeItem(key) {
+        try { window[name].removeItem(key); }
+        catch (_) { memoryPreferences.delete(name + key); }
+      }
+    };
+  }
+  const voicePrefs = preferences("localStorage");
+  const readerSession = preferences("sessionStorage");
   var VOICE_KEY = "readAloudVoice";
   var RATE_KEY = "readAloudRate";
   var AUTOSCROLL_KEY = "readAloudAutoScroll";
@@ -3649,18 +3686,18 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
   var AUTOCONTINUE_KEY = "readAloudAutoContinue";
   var ASIDE_MODES = ["skip", "read"];
   function getSavedAsideMode() {
-    const value = localStorage.getItem(ASIDES_KEY);
+    const value = voicePrefs.getItem(ASIDES_KEY);
     return ASIDE_MODES.includes(value) ? value : "skip";
   }
   function getSavedRate() {
-    const value = Number(localStorage.getItem(RATE_KEY));
+    const value = Number(voicePrefs.getItem(RATE_KEY));
     return value >= 0.5 && value <= 2 ? value : 1;
   }
   function getSavedAutoScroll() {
-    return localStorage.getItem(AUTOSCROLL_KEY) !== "false";
+    return voicePrefs.getItem(AUTOSCROLL_KEY) !== "false";
   }
   function getSavedAutoContinue() {
-    return localStorage.getItem(AUTOCONTINUE_KEY) === "true";
+    return voicePrefs.getItem(AUTOCONTINUE_KEY) === "true";
   }
   function documentLang() {
     return (document.documentElement.lang || "en").toLowerCase();
@@ -3669,7 +3706,8 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     return (tag || "").toLowerCase().replace(/_/g, "-").split("-")[0];
   }
   function candidateVoices() {
-    const all = window.speechSynthesis.getVoices();
+    let all;
+    try { all = window.speechSynthesis.getVoices(); } catch (_) { return []; }
     const lang = primaryLanguage(documentLang());
     const matching = all.filter((v) => primaryLanguage(v.lang) === lang);
     return matching.length ? matching : all;
@@ -3689,40 +3727,9 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       (a, b) => voiceQuality(b) - voiceQuality(a) || (b.default ? 1 : 0) - (a.default ? 1 : 0)
     );
   }
-  var voicesReady = null;
-  function whenVoicesReady(timeoutMs = 2500) {
-    if (voicesReady) return voicesReady;
-    voicesReady = new Promise((resolve) => {
-      if (rankedVoices().length) {
-        resolve();
-        return;
-      }
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        clearInterval(poll);
-        clearTimeout(timer);
-        window.speechSynthesis.removeEventListener("voiceschanged", check);
-        resolve();
-      };
-      const check = () => {
-        if (rankedVoices().length) finish();
-      };
-      window.speechSynthesis.addEventListener("voiceschanged", check);
-      const poll = setInterval(check, 100);
-      const timer = setTimeout(finish, timeoutMs);
-    });
-    return voicesReady;
-  }
   function getSavedVoice() {
-    const voices = rankedVoices();
-    const saved = localStorage.getItem(VOICE_KEY);
-    if (saved) {
-      const match = voices.find((v) => v.voiceURI === saved);
-      if (match) return match;
-    }
-    return voices[0] || null;
+    const saved = voicePrefs.getItem(VOICE_KEY);
+    return saved ? rankedVoices().find(v => v.voiceURI === saved) || null : null;
   }
   function initSettingsControls(onChange) {
     const voiceSelect = document.getElementById("ptx-read-aloud-voice");
@@ -3748,7 +3755,8 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       if (voiceLabel) voiceLabel.hidden = hidden;
       if (hidden) return;
       const selected = getSavedVoice();
-      voiceSelect.replaceChildren();
+      const defaultOption = new Option("Device default", "", !selected, !selected);
+      voiceSelect.replaceChildren(defaultOption);
       for (const voice of voices) {
         const option = document.createElement("option");
         option.value = voice.voiceURI;
@@ -3768,7 +3776,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }, 250);
     if (voiceSelect) {
       voiceSelect.addEventListener("change", () => {
-        localStorage.setItem(VOICE_KEY, voiceSelect.value);
+        voicePrefs.setItem(VOICE_KEY, voiceSelect.value);
         notify();
       });
     }
@@ -3778,7 +3786,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       rateInput.addEventListener("input", () => {
         const rate = Number(rateInput.value);
         if (rate >= 0.5 && rate <= 2) {
-          localStorage.setItem(RATE_KEY, String(rate));
+          voicePrefs.setItem(RATE_KEY, String(rate));
           if (rateOutput) rateOutput.value = `${rate}\xD7`;
           notify();
         }
@@ -3787,21 +3795,21 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     if (asidesSelect) {
       asidesSelect.value = getSavedAsideMode();
       asidesSelect.addEventListener("change", () => {
-        localStorage.setItem(ASIDES_KEY, asidesSelect.value);
+        voicePrefs.setItem(ASIDES_KEY, asidesSelect.value);
         notify();
       });
     }
     if (autoScrollInput) {
       autoScrollInput.checked = getSavedAutoScroll();
       autoScrollInput.addEventListener("change", () => {
-        localStorage.setItem(AUTOSCROLL_KEY, String(autoScrollInput.checked));
+        voicePrefs.setItem(AUTOSCROLL_KEY, String(autoScrollInput.checked));
         notify();
       });
     }
     if (autoContinueInput) {
       autoContinueInput.checked = getSavedAutoContinue();
       autoContinueInput.addEventListener("change", () => {
-        localStorage.setItem(
+        voicePrefs.setItem(
           AUTOCONTINUE_KEY,
           String(autoContinueInput.checked)
         );
@@ -3830,6 +3838,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         onUtterance: (i, item) => this._onUtterance(i, item),
         onState: (state) => this._onState(state),
         onEnded: () => this._onEnded(),
+        onError: () => this._message("Audio didn’t start. Tap Play to retry, or open this page in your main browser and check your text-to-speech settings."),
         mode: getSavedAsideMode(),
         describeBlock: (blockIndex) => this._describeBlock(blockIndex)
       });
@@ -3841,7 +3850,8 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         this.highlighter.autoScroll = autoScroll;
       });
       this._wireControls();
-      window.addEventListener("hashchange",()=>{this.queue.stop();this.highlighter.clear();this.blocks=[];document.getElementById("read-aloud-sentence").textContent="Press Play to read this chapter, or click a paragraph while the player is open.";});
+      this.planVersion = 0;
+      window.addEventListener("hashchange",()=>{this.queue.stop();this.highlighter.clear();this.blocks=[];this.planVersion++;this._message("Press Play to read this chapter, or tap a paragraph while the player is open.");});
       this._wireSettingsDialog();
       this._wireClickToStart();
       this._wireMediaSession();
@@ -3871,9 +3881,10 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     open() {
       this.player.hidden = false;
       this._setButtonState(true);
-      sessionStorage.removeItem(CONTINUE_FLAG);
+      readerSession.removeItem(CONTINUE_FLAG);
     }
     close() {
+      this.planVersion++;
       this.queue.stop();
       this.highlighter.clear();
       if (this.settingsPopup && this.settingsPopup.open) {
@@ -3905,22 +3916,34 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }
     //------------------------------------------------------------------
     // Playback
-    async _ensurePlan() {
-      this.blocks = await collect(this.content, { strings: this.strings });
-      const plan = buildPlan(this.blocks, {
-        locale: documentLang(),
-        strings: this.strings
-      });
-      await whenVoicesReady();
-      this.queue.setVoice(getSavedVoice());
-      this.queue.setRate(getSavedRate());
-      this.queue.setPlan(plan, this.blocks);
+    _message(text) {
+      document.getElementById("read-aloud-sentence").textContent = text;
+      document.getElementById("read-aloud-status").textContent = text;
     }
-    async playFromTop() {
+    _ensurePlan(ready) {
+      const version = ++this.planVersion;
+      const root = this.content.querySelector(".chapter:not([hidden]), #home:not([hidden])");
+      if (!root) {
+        this._message("Open a chapter to use Read aloud.");
+        return;
+      }
+      const apply = (blocks) => {
+        if (version !== this.planVersion) return;
+        this.blocks = blocks;
+        const plan = buildPlan(blocks, { locale: documentLang(), strings: this.strings });
+        this.queue.setPlan(plan, blocks);
+        this.queue.setVoice(getSavedVoice());
+        this.queue.setRate(getSavedRate());
+        if (plan.length) ready();
+        else this._message("No readable text was found in this chapter.");
+      };
+      const blocks = collect(root, { strings: this.strings });
+      if (Array.isArray(blocks)) apply(blocks); else blocks.then(apply);
+    }
+    playFromTop() {
       this.highlighter.resetScrollSuppression();
       this.hasSpoken = false;
-      await this._ensurePlan();
-      this.queue.playFrom(0);
+      this._ensurePlan(() => this.queue.playFrom(0));
     }
     /**
      * Start a page that the previous one handed off to via auto-continue.
@@ -3943,10 +3966,10 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         this.player.dataset.state = "continue-ready";
       }, AUTOPLAY_GRACE_MS);
     }
-    async toggle() {
+    toggle() {
       this.highlighter.resetScrollSuppression();
       if (this.queue.state === "idle" || this.queue.state === "ended") {
-        await this.playFromTop();
+        this.playFromTop();
       } else {
         this.queue.toggle();
       }
@@ -3955,6 +3978,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     // Queue callbacks
     _onUtterance(index, item) {
       this.hasSpoken = true;
+      document.getElementById("read-aloud-status").textContent = "";
       document.getElementById("read-aloud-sentence").textContent=item.text;
       this._reveal(this.blocks[item.blockIndex]);
       this.highlighter.show(item, this.blocks);
@@ -4040,9 +4064,9 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     _openHint() {
       const hint = this.strings["read-aloud-open-hint"];
       if (!hint) return null;
-      const shown = Number(localStorage.getItem(OPEN_HINT_KEY)) || 0;
+      const shown = Number(voicePrefs.getItem(OPEN_HINT_KEY)) || 0;
       if (shown >= OPEN_HINT_LIMIT) return null;
-      localStorage.setItem(OPEN_HINT_KEY, String(shown + 1));
+      voicePrefs.setItem(OPEN_HINT_KEY, String(shown + 1));
       return hint;
     }
     _onState(state) {
@@ -4051,6 +4075,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       if (toggleButton) {
         const speaking = state === "speaking";
         toggleButton.title = speaking ? this.strings["read-aloud-pause"] : this.strings["read-aloud-play"];
+        toggleButton.setAttribute("aria-label", speaking ? "Pause" : "Play");
         toggleButton.setAttribute("aria-pressed", String(speaking));
       }
       if (navigator.mediaSession) {
@@ -4088,7 +4113,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
         continueLink.hidden = false;
       }
       if (this._shouldAutoContinue()) {
-        sessionStorage.setItem(CONTINUE_FLAG, CONTINUE_AUTO);
+        readerSession.setItem(CONTINUE_FLAG, CONTINUE_AUTO);
         this.queue.speakOnce(this.strings["read-aloud-continuing"], () => {
           window.location.href = href;
         });
@@ -4113,7 +4138,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       const continueLink = document.getElementById("ptx-read-aloud-continue");
       if (continueLink) {
         continueLink.addEventListener("click", () => {
-          sessionStorage.setItem(CONTINUE_FLAG, "true");
+          readerSession.setItem(CONTINUE_FLAG, "true");
         });
       }
       this.player.addEventListener("keydown", (e) => {
@@ -4149,10 +4174,10 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }
     _wireClickToStart() {
       if (!this.content) return;
-      this.content.addEventListener("click", async (e) => {
+      this.content.addEventListener("click", (e) => {
         if (!this.isOpen) return;
         if (e.target.closest(INTERACTIVE_SELECTOR)) return;
-        if (!this.blocks.length) await this._ensurePlan();
+        const startAtTarget = () => {
         if (!this.isOpen || !e.target.isConnected || e.target.closest("[hidden]")) return;
         let blockIndex = -1;
         this.blocks.forEach((b, i) => {
@@ -4164,6 +4189,8 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
           this.highlighter.resetScrollSuppression();
           this.queue.playFrom(planIndex);
         }
+        };
+        if (this.blocks.length) startAtTarget(); else this._ensurePlan(startAtTarget);
       });
     }
     /**
@@ -4215,7 +4242,7 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }
   };
   function continuationMode() {
-    const flag = sessionStorage.getItem(CONTINUE_FLAG);
+    const flag = readerSession.getItem(CONTINUE_FLAG);
     if (flag === CONTINUE_AUTO) return "auto";
     return flag === "true" ? "manual" : null;
   }
@@ -4225,8 +4252,15 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     const button = document.getElementById("ptx-read-aloud-button");
     const playerElement = document.getElementById("ptx-read-aloud-player");
     if (!button || !playerElement) return;
-    if (!("speechSynthesis" in window)) {
-      button.hidden = true;
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") {
+      button.addEventListener("click", () => {
+        playerElement.hidden = !playerElement.hidden;
+        button.setAttribute("aria-expanded", String(!playerElement.hidden));
+        playerElement.querySelectorAll("button").forEach(control => { control.disabled = true; });
+        const message = "This viewer can’t play speech. Open the draft in Safari, Chrome, or Edge, or use your device’s screen reader.";
+        document.getElementById("read-aloud-sentence").textContent = message;
+        document.getElementById("read-aloud-status").textContent = message;
+      });
       return;
     }
     let player = null;

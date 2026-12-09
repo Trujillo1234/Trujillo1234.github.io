@@ -3309,8 +3309,9 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
     }
     _cancelCurrent() {
       clearTimeout(this.startTimer);
+      const hadUtterance = !!this.currentUtterance;
       this.currentUtterance = null;
-      if (this.synth.speaking || this.synth.pending || this.synth.paused) {
+      if (hadUtterance || this.synth.speaking || this.synth.pending || this.synth.paused) {
         this.synth.cancel();
         if (this.synth.paused) this.synth.resume();
       }
@@ -3331,13 +3332,18 @@ window.BookMath={frac,mid,fmt,types};show(location.hash);
       if (this.voice) utterance.voice = this.voice;
       if (this.lang) utterance.lang = this.lang;
       utterance.rate = this.rate;
-      utterance.onstart = () => {
-        if (!active()) return;
+      let started = false;
+      const markStarted = () => {
+        if (!active() || started) return;
+        started = true;
         clearTimeout(this.startTimer);
         this.onUtterance(this.index, item);
       };
+      utterance.onstart = markStarted;
+      utterance.onboundary = markStarted;
       const advance = () => {
         if (!active()) return;
+        if (!started) { fail("no-start"); return; }
         clearTimeout(this.startTimer);
         this.currentUtterance = null;
         const next = this._nextIndex();

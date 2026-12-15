@@ -11,8 +11,15 @@ body{background:#2d203d}.wrap{max-width:1320px;padding:14px 22px}.top{color:#ffe
 .primary,.secondary,.soft{padding:7px 11px;border-radius:11px}.flash{margin:4px 0;font-size:14px}.flash:empty,.status:empty{display:none}.status{margin:6px 0 0}.study{padding:7px 10px;margin:0}.study strong{font-size:23px}.study .soft{padding:4px 8px}.bottom{margin-top:10px}.credits,.extras{color:#ffeced}.pip{opacity:.85}.pip.hot{background:#ff9ec6}.pip.next{outline-color:#ffe6a7}
 .stageHead,.meter,.sceneBtn{pointer-events:none}.sceneBtn{pointer-events:auto}.stage[data-progress="warm"]{background:radial-gradient(ellipse at 54% 45%,#ffe9b3,#f6acce 47%,#a28aca 100%)}.stage[data-progress="hot"]{background:radial-gradient(ellipse at 53% 44%,#ffecaf,#ef94bc 46%,#8474bc 100%)}.stage[data-progress="burst"]{background:radial-gradient(ellipse at 53% 41%,#fff1ad,#fca3ca 43%,#6563ad 100%)}
 @media(max-width:650px){.wrap{padding:8px}.layout{border-radius:22px}.stage{height:clamp(660px,calc(100svh - 65px),825px)}.stageHead{top:14px;left:14px}.stageHead p{font-size:11px;max-width:140px}.meter{right:8px;top:52px;width:119px;padding:7px 8px}.meter label{font-size:8px}.sceneBtn{right:8px;top:11px;padding:7px 8px}.panel{bottom:12px;width:calc(100% - 18px);padding:13px}.chapter{font-size:9px}.spell input{font-size:16px;padding:7px 9px}.top .pill:first-child{display:inline}.pill{padding:5px 7px}}
+
+.wrap:fullscreen,.wrap.fill-screen{position:fixed;inset:0;z-index:9;max-width:none;overflow:auto;padding:8px;background:#2d203d}
+.wrap:fullscreen .layout,.wrap.fill-screen .layout{border-radius:16px}
+.wrap:fullscreen .top,.wrap.fill-screen .top{margin-bottom:7px}
+.wrap:fullscreen .stage,.wrap.fill-screen .stage{height:calc(100svh - 89px);min-height:420px}
+.wrap:fullscreen .extras,.wrap.fill-screen .extras{margin-bottom:6px}
+@media(max-width:425px){.topright{gap:4px}.top .pill:first-child{display:none}.mark{font-size:10px;gap:5px}.pill{white-space:nowrap}}
 </style></head><body>
-<div class="wrap"><header class="top"><div class="mark"><span class="logo" aria-hidden="true">✦</span> Dragonlight Arcade</div><div class="topright"><span class="pill" id="voiceTag">Checking voice…</span><button class="pill" id="sound" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><header class="top"><div class="mark"><span class="logo" aria-hidden="true">✦</span> Dragonlight Arcade</div><div class="topright"><span class="pill" id="voiceTag">Checking voice…</span><button class="pill" id="fullscreen" type="button" aria-pressed="false" title="Expand the game">⛶ Full screen</button><button class="pill" id="sound" aria-pressed="true">Sound on</button></div></header>
 <main class="layout"><section class="stage" id="stage" aria-label="Interactive volcano and dragon">
 <div id="fallback" class="fallback" hidden><div><span id="fallbackArt">🌋</span><small>Collect sparks to wake the mountain!</small></div></div>
 <header class="stageHead"><div class="tag">An expedition in 15 words</div><h1>Mochi<br>Mountain</h1><p id="habitat">Sleeping in a strawberry sky</p></header>
@@ -67,6 +74,19 @@ $('intro').onclick=()=>speak('intro');$('start').onclick=begin;$('next').onclick
 $('motion').onclick=()=>{gentle=!gentle;$('motion').textContent=gentle?'Gentle motion on':'Gentle motion off'};
 document.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{pet=+b.dataset.pet;for(const o of document.querySelectorAll('[data-pet]'))o.setAttribute('aria-pressed',o===b);world?.setPet(pet);world?.wave()});
 document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='r'&&(mode==='word'||mode==='study')){e.preventDefault();speak(order[n][0])}});
+
+const gameView=document.querySelector('.wrap'), fsButton=$('fullscreen');
+const isFullscreen=()=>document.fullscreenElement===gameView||gameView.classList.contains('fill-screen');
+function renderFullscreen(){const on=isFullscreen();fsButton.setAttribute('aria-pressed',String(on));fsButton.textContent=on?'↙ Exit full screen':'⛶ Full screen';}
+fsButton.onclick=async()=>{
+ if(document.fullscreenElement===gameView){try{await document.exitFullscreen()}catch(e){}}
+ else if(gameView.classList.contains('fill-screen'))gameView.classList.remove('fill-screen');
+ else {try{if(!gameView.requestFullscreen)throw Error('Fullscreen unavailable');await gameView.requestFullscreen()}catch(e){gameView.classList.add('fill-screen')}}
+ renderFullscreen();
+};
+document.addEventListener('fullscreenchange',renderFullscreen);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gameView.classList.contains('fill-screen')){gameView.classList.remove('fill-screen');renderFullscreen()}});
+
 showVoice();meter();changeScene();
 function makeWorld(){
  const T=THREE, holder=$('stage'), scene=new T.Scene(), cam=new T.PerspectiveCamera(37,1,.1,70);

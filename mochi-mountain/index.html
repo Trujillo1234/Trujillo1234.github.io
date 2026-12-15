@@ -36,8 +36,8 @@ body{background:#2d203d}.wrap{max-width:1320px;padding:14px 22px}.top{color:#ffe
 <div class="flash" id="flash" role="status"></div><button type="button" id="next" class="primary" hidden>Next word →</button></div>
 <div id="ending" hidden><div class="chapter">Mochi Mountain awakened</div><h2>Star eruption!</h2><p class="lede">All 15 sparks made it to the crater. Tap the island to send another little burst!</p><p id="total" class="bonus"></p><div class="buttons"><button id="again" class="primary">Play again ↻</button><button id="replay" class="secondary">Replay eruption</button></div></div>
 <p class="status" id="status" aria-live="polite"></p></section></main>
-<footer class="bottom"><div id="trail" class="trail" aria-label="15 sparks to collect"></div><span class="credits">Listen · Say it · Type it</span></footer><details class="extras"><summary>Game settings</summary><p>The public game uses your browser’s reading voice and never listens to your microphone. You can optionally load your own clue audio from this computer.</p><button class="soft" type="button" id="motion">Gentle motion</button> <label for="audioFiles">Choose local clue WAVs:</label> <input type="file" id="audioFiles" accept=".wav,audio/wav" multiple></details>
-</div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script>
+<footer class="bottom"><div id="trail" class="trail" aria-label="15 sparks to collect"></div><span class="credits">Listen · Say it · Type it</span></footer><details class="extras"><summary>Game settings</summary><p>The clues use the generated Maxness voice. If the audio clips can’t load, the game falls back to your browser’s voice. The game never listens to your microphone.</p><button class="soft" type="button" id="motion">Gentle motion</button> <label for="audioFiles">Choose local clue WAVs:</label> <input type="file" id="audioFiles" accept=".wav,audio/wav" multiple></details>
+</div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="maxness-clues.js?v=1"></script><script>
 'use strict';
 const words=[
 ["hawk","A hawk flew over the field."],["vault","The vault held a pile of gold."],["oil","We put a little oil in the pan."],["cowboy","The cowboy rode a horse."],["moon","The moon lit up the sky."],
@@ -46,7 +46,7 @@ const words=[
 const $=id=>document.getElementById(id), show=(id,on)=>{$(id).hidden=!on}, sayStatus=s=>{$('status').textContent=s};
 const dialogue={intro:"Welcome to Mochi Mountain! Listen to each word, say it out loud, then type it. Let's wake up the volcano!",win:"You did it! Look at all those stars! I'm so proud of you.",hint:"It's okay. Look at the word, then try it from memory."};
 const keyText=key=>dialogue[key]||words.find(w=>w[0]===key)?.join('. ')||'';
-const imported={},embedded={};
+const imported={},embedded=window.MOCHI_CLUES||{};
 let sound=true,gentle=matchMedia('(prefers-reduced-motion: reduce)').matches,voicePlayer=null,voiceSerial=0,ctx=null,pet=0;
 const available=k=>imported[k]||embedded[k];
 function showVoice(){const n=words.filter(w=>available(w[0])).length;$('voiceTag').textContent=n===15?'Maxness voice':n?('Maxness '+n+'/15'):'Browser voice'}

@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mochi Mountain</title><style>
+:root{color-scheme:light;--ink:#38223f;--muted:#634e68;--paper:#fff9f0;--pink:#ff9fc8;--hot:#9e245f;--shadow:#432346;--line:#e8d4d8}*{box-sizing:border-box}body{margin:0;background:#f4dde5;color:var(--ink);font-family:system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;font-weight:800;border:0}button:focus-visible,input:focus-visible{outline:3px solid #6829ad;outline-offset:4px}[hidden]{display:none!important}.wrap{max-width:1500px;margin:auto;padding:20px 34px 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.mark{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.logo{background:#45264f;color:#fff5bb;display:grid;place-items:center;width:37px;height:37px;border-radius:13px;font-size:21px}.topright{display:flex;align-items:center;gap:8px}.pill{border:1px solid #e4cbdc;background:#fff4f7;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:780}.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(318px,1fr);min-height:525px;border-radius:32px;overflow:hidden;box-shadow:0 16px 60px #80356926;border:1px solid #f8e4e9}.stage{position:relative;min-height:550px;isolation:isolate;background:radial-gradient(ellipse at 54% 62%,#f6d6ca 0%,#e7b4d6 50%,#bdb2e5 100%);overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}.stageHead{position:absolute;pointer-events:none;top:25px;left:27px;right:20px;z-index:1}.tag{font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:.18em;color:#683c65}.stage h1{font-family:Georgia,serif;font-size:clamp(35px,4.6vw,70px);line-height:.92;margin:10px 0 4px;letter-spacing:-.085em;color:#46254a;text-shadow:0 2px 0 #fff6ec88}.stageHead p{margin:.5em 0;color:#553453;font-size:13px;font-weight:700}.sceneBtn{position:absolute;bottom:21px;right:18px;background:#fff2e5e8;border:1px solid white;border-radius:15px;padding:9px 13px;font-size:12px;z-index:2}.meter{position:absolute;bottom:20px;left:21px;width:min(60%,360px);padding:11px 14px;background:#402344e8;color:#ffede8;border-radius:18px;z-index:1;box-shadow:0 5px 15px #43234630}.meter label{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.07em;font-weight:900;text-transform:uppercase}.track{height:9px;background:#74536f;border-radius:20px;margin-top:8px;overflow:hidden}.track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#f790c5,#ffc583,#ffe696);transition:width .4s}.panel{background:var(--paper);position:relative;display:flex;flex-direction:column;padding:clamp(22px,3.4vw,52px);justify-content:center}.panel:before{content:'';position:absolute;inset:13px;border:1px solid #efdedb;border-radius:23px;pointer-events:none}.chapter{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:900;color:var(--hot);margin:0 0 12px}.panel h2{font-family:Georgia,serif;font-size:clamp(32px,4vw,58px);line-height:.99;letter-spacing:-.062em;margin:0 0 14px}.panel p{line-height:1.48}.lede{color:var(--muted);margin:0 0 19px}.primary,.secondary,.soft{padding:12px 15px;border-radius:14px}.primary{background:#9e245f;color:white;box-shadow:0 4px 0 #681842}.secondary{background:#ffe2e9;box-shadow:0 4px 0 #dba8c0}.soft{background:#eee6f7;color:#593d6b}.choices{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}.choices button{background:#fff;border:2px solid #eed9df;border-radius:14px;padding:6px 9px;font-size:13px}.choices button[aria-pressed=true]{border-color:#9e245f;background:#ffe4ed}.choices i{display:inline-block;width:13px;height:13px;background:var(--pet);border-radius:50%;margin-right:5px;vertical-align:-2px}.buttons{display:flex;flex-wrap:wrap;gap:9px}.status{min-height:1.4em;margin:10px 0 0;font-size:13px;color:var(--muted)}.gameform{margin-top:23px}.gameform label{display:block;font-weight:850;font-size:13px;margin-bottom:5px}.spell{display:flex;align-items:stretch;gap:7px}.spell input{width:100%;min-width:0;border-radius:12px;border:2px solid #dbc2d3;background:#fff;padding:11px 10px;font-size:19px;font-weight:700;color:var(--ink)}.spell .primary{flex-shrink:0}.study{padding:12px;background:#f6e8ff;border:1px solid #e2cbe9;border-radius:14px;margin-bottom:10px}.study strong{display:block;font-size:29px;letter-spacing:.09em}.flash{font-size:16px;font-weight:800;line-height:1.3;margin-top:11px;color:#923552}.bottom{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:16px}.trail{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pip{width:18px;height:13px;background:#e6bfd4;border:1px solid #d5adc7;border-radius:99px}.pip.hot{background:#a13a6c;border-color:#892d5b}.pip.next{outline:2px solid #8a2d64;outline-offset:1px}.credits{font-size:12px;color:#5d4565}.extras{font-size:12px;margin:9px 0 0;color:#5d4565}.extras summary{cursor:pointer}.extras p{margin:.5em 0}.bonus{font-size:13px;font-weight:850;color:#66496b}.stage .fallback{position:absolute;inset:24% 5% 20%;display:grid;place-items:center;font-size:clamp(92px,20vw,220px);color:#862e65;text-align:center;line-height:.8;pointer-events:none}.fallback small{font:800 16px system-ui;display:block;margin-top:10px}
+@media(max-width:790px){.wrap{padding:12px}.layout{grid-template-columns:1fr;border-radius:24px}.stage{min-height:330px}.stageHead{top:15px;left:16px}.stage h1{font-size:clamp(40px,9vw,63px)}.panel{padding:28px;min-height:330px}.bottom{align-items:flex-start}.meter{left:12px;bottom:13px}.sceneBtn{bottom:13px;right:12px}.top .pill:first-child{display:none}}@media(max-width:370px){.pill{padding:6px}.wrap{padding:8px}.panel{padding:22px}.stage{min-height:300px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* The game takes place on the island, with a single lower-third prompt. */
+body{background:#2d203d}.wrap{max-width:1320px;padding:14px 22px}.top{color:#ffeced;margin-bottom:11px}.logo{background:#744c7a}
+.pill{color:#38223f}.layout{position:relative;display:block;min-height:0;overflow:hidden;border-color:#eab9dba8}
+.stage{height:clamp(652px,calc(100svh - 94px),870px);min-height:0;background:radial-gradient(ellipse at 53% 45%,#ffe8cb 0%,#ebadd0 51%,#9e90cf 100%)}
+.stageHead{left:28px;top:23px}.stage h1{font-size:clamp(38px,5.2vw,72px)}.sceneBtn{top:19px;bottom:auto;right:18px}.meter{bottom:auto;top:67px;left:auto;right:18px;width:150px}.meter label{font-size:10px}
+.panel{position:absolute;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));padding:14px 22px 17px;min-height:0;border:1px solid #fffdf5;border-radius:24px;background:#fff9eff7;box-shadow:0 7px 0 #71365b44,0 9px 35px #47234b52;backdrop-filter:blur(8px)}
+.panel:before{display:none}.panel h2{font-size:clamp(26px,3.6vw,47px);line-height:1.02;margin:0 0 4px}.panel h2 br{display:none}.panel p{margin-top:0}.chapter{margin-bottom:4px;font-size:10px}.lede{margin-bottom:9px;font-size:14px}.choices{margin-bottom:8px}.choices button{padding:4px 8px}.gameform{margin-top:7px}.buttons{gap:6px}
+.primary,.secondary,.soft{padding:7px 11px;border-radius:11px}.flash{margin:4px 0;font-size:14px}.flash:empty,.status:empty{display:none}.status{margin:6px 0 0}.study{padding:7px 10px;margin:0}.study strong{font-size:23px}.study .soft{padding:4px 8px}.bottom{margin-top:10px}.credits,.extras{color:#ffeced}.pip{opacity:.85}.pip.hot{background:#ff9ec6}.pip.next{outline-color:#ffe6a7}
+.stageHead,.meter,.sceneBtn{pointer-events:none}.sceneBtn{pointer-events:auto}.stage[data-progress="warm"]{background:radial-gradient(ellipse at 54% 45%,#ffe9b3,#f6acce 47%,#a28aca 100%)}.stage[data-progress="hot"]{background:radial-gradient(ellipse at 53% 44%,#ffecaf,#ef94bc 46%,#8474bc 100%)}.stage[data-progress="burst"]{background:radial-gradient(ellipse at 53% 41%,#fff1ad,#fca3ca 43%,#6563ad 100%)}
+@media(max-width:650px){.wrap{padding:8px}.layout{border-radius:22px}.stage{height:clamp(660px,calc(100svh - 65px),825px)}.stageHead{top:14px;left:14px}.stageHead p{font-size:11px;max-width:140px}.meter{right:8px;top:52px;width:119px;padding:7px 8px}.meter label{font-size:8px}.sceneBtn{right:8px;top:11px;padding:7px 8px}.panel{bottom:12px;width:calc(100% - 18px);padding:13px}.chapter{font-size:9px}.spell input{font-size:16px;padding:7px 9px}.top .pill:first-child{display:inline}.pill{padding:5px 7px}}
+</style></head><body>
+<div class="wrap"><header class="top"><div class="mark"><span class="logo" aria-hidden="true">✦</span> Dragonlight Arcade</div><div class="topright"><span class="pill" id="voiceTag">Checking voice…</span><button class="pill" id="sound" aria-pressed="true">Sound on</button></div></header>
+<main class="layout"><section class="stage" id="stage" aria-label="Interactive volcano and dragon">
+<div id="fallback" class="fallback" hidden><div><span id="fallbackArt">🌋</span><small>Collect sparks to wake the mountain!</small></div></div>
+<header class="stageHead"><div class="tag">An expedition in 15 words</div><h1>Mochi<br>Mountain</h1><p id="habitat">Sleeping in a strawberry sky</p></header>
+<button id="orbit" class="sceneBtn" aria-label="Orbit the 3D island">↻ Orbit island</button>
+<div class="meter"><label for="meter">Volcano power <span id="level">0 / 15</span></label><div class="track" id="meter" role="progressbar" aria-label="Volcano power" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="fill"></span></div></div></section>
+<section class="panel" aria-label="Spelling controls">
+<div id="welcome"><div class="chapter">Choose your hatching buddy</div><h2>Wake the volcano!</h2><p class="lede">Climb into the crater with your dragon. Spell a word to feed the volcano a spark, and see what hatches when it wakes up.</p>
+<div class="choices" aria-label="Dragon buddies"><button style="--pet:#ff8abf" data-pet="0" aria-pressed="true"><i></i>Boba</button><button style="--pet:#76d9bd" data-pet="1" aria-pressed="false"><i></i>Matcha</button><button style="--pet:#a597f2" data-pet="2" aria-pressed="false"><i></i>Taro</button></div>
+<div class="buttons"><button id="start" class="primary">Start adventure ✨</button><button id="intro" class="soft">Hear the mission</button></div></div>
+<div id="playing" hidden><div id="chapter" class="chapter"></div><h2 id="headline">Hear it. Spell it.</h2><p id="prompt" class="lede">Say the word out loud, then type it.</p>
+<div id="actions" class="buttons"><button type="button" id="listen" class="secondary">♪ Hear the clue</button></div>
+<form id="spell" class="gameform"><div id="study" class="study" hidden><span>Look carefully at this word</span><strong id="studyWord"></strong><button type="button" id="hideWord" class="soft">Hide it and try</button></div>
+<div id="typeRow"><label for="answer">Spell the word</label><div class="spell"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="28" placeholder="Type it here"><button id="check" class="primary">Check</button></div></div></form>
+<div class="flash" id="flash" role="status"></div><button type="button" id="next" class="primary" hidden>Next word →</button></div>
+<div id="ending" hidden><div class="chapter">Mochi Mountain awakened</div><h2>Star eruption!</h2><p class="lede">All 15 sparks made it to the crater. Tap the island to send another little burst!</p><p id="total" class="bonus"></p><div class="buttons"><button id="again" class="primary">Play again ↻</button><button id="replay" class="secondary">Replay eruption</button></div></div>
+<p class="status" id="status" aria-live="polite"></p></section></main>
+<footer class="bottom"><div id="trail" class="trail" aria-label="15 sparks to collect"></div><span class="credits">Listen · Say it · Type it</span></footer><details class="extras"><summary>Game settings</summary><p>The public game uses your browser’s reading voice and never listens to your microphone. You can optionally load your own clue audio from this computer.</p><button class="soft" type="button" id="motion">Gentle motion</button> <label for="audioFiles">Choose local clue WAVs:</label> <input type="file" id="audioFiles" accept=".wav,audio/wav" multiple></details>
+</div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script>
+'use strict';
+const words=[
+["hawk","A hawk flew over the field."],["vault","The vault held a pile of gold."],["oil","We put a little oil in the pan."],["cowboy","The cowboy rode a horse."],["moon","The moon lit up the sky."],
+["yawn","I started to yawn after dinner."],["haunted","We heard a story about a haunted house."],["spoiled","The milk spoiled in the heat."],["enjoy","I enjoy drawing dragons."],["spool","She used a spool of thread."],
+["crawl","The baby learned to crawl."],["causes","Heavy rain sometimes causes floods."],["coin","I found a coin under the couch."],["destroy","A fire can destroy a forest."],["cartoon","We watched a funny cartoon."]];
+const $=id=>document.getElementById(id), show=(id,on)=>{$(id).hidden=!on}, sayStatus=s=>{$('status').textContent=s};
+const dialogue={intro:"Welcome to Mochi Mountain! Listen to each word, say it out loud, then type it. Let's wake up the volcano!",win:"You did it! Look at all those stars! I'm so proud of you.",hint:"It's okay. Look at the word, then try it from memory."};
+const keyText=key=>dialogue[key]||words.find(w=>w[0]===key)?.join('. ')||'';
+const imported={},embedded={};
+let sound=true,gentle=matchMedia('(prefers-reduced-motion: reduce)').matches,voicePlayer=null,voiceSerial=0,ctx=null,pet=0;
+const available=k=>imported[k]||embedded[k];
+function showVoice(){const n=words.filter(w=>available(w[0])).length;$('voiceTag').textContent=n===15?'Maxness voice':n?('Maxness '+n+'/15'):'Browser voice'}
+function stopVoice(){voiceSerial++;if(voicePlayer){voicePlayer.pause();voicePlayer=null}if(window.speechSynthesis) speechSynthesis.cancel()}
+function fallbackVoice(text){if(!('speechSynthesis' in window)){sayStatus('Audio unavailable. Ask a grown-up to read the clue.');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;const human=speechSynthesis.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));if(human)u.voice=human;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))sayStatus('Audio unavailable. Ask a grown-up to read the clue.')};speechSynthesis.speak(u)}
+function speak(key){
+ const text=keyText(key);if(!sound||!text)return; stopVoice(); const id=voiceSerial,url=available(key);
+ if(url){const audio=new Audio(url);voicePlayer=audio;audio.play().catch(()=>{if(id===voiceSerial)fallbackVoice(text)});return}fallbackVoice(text);
+}
+$('audioFiles').onchange=e=>{for(const f of e.target.files){const k=f.name.replace(/\.wav$/i,'').toLowerCase();if(!keyText(k))continue;if(imported[k])URL.revokeObjectURL(imported[k]);imported[k]=URL.createObjectURL(f)}showVoice();sayStatus('Local Maxness clips loaded.');};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound);if(!sound)stopVoice()};
+function chime(final){if(!sound)return;try{ctx ||=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime;for(const [i,f] of (final?[392,523.25,659.25,783.99,1046.5,1318.5,1568,2093]:[523.25,659.25,1046.5]).entries()){const o=ctx.createOscillator(),g=ctx.createGain();o.type=i<3?'sine':'triangle';o.frequency.value=f;const s=t+i*(final?.115:.068);g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.065/(1+i*.11),s+.025);g.gain.exponentialRampToValueAtTime(.001,s+.34);o.connect(g).connect(ctx.destination);o.start(s);o.stop(s+.35)}}catch(e){}}
+let order=[],n=0,streak=0,record=0,practiced=0,retry=false,mode='welcome',world=null;const pips=[];
+for(let k=0;k<15;k++){const p=document.createElement('span');p.className='pip';p.setAttribute('aria-hidden','true');$('trail').append(p);pips.push(p)}
+function shuffled(a){a=a.slice();for(let j=a.length-1;j>0;j--){let i=Math.floor(Math.random()*(j+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function changeScene(){show('welcome',mode==='welcome');show('playing',mode!=='welcome'&&mode!=='end');show('ending',mode==='end');}
+function meter(){ $('stage').dataset.progress=n===15?'burst':n>=10?'hot':n>=5?'warm':'sleep'; $('level').textContent=n+' / 15';$('meter').setAttribute('aria-valuenow',n);$('fill').style.width=(100*n/15)+'%';for(let i=0;i<15;i++){pips[i].classList.toggle('hot',i<n);pips[i].classList.toggle('next',i===n&&mode!=='welcome')} $('habitat').textContent=n===15?'The mountain is awake!':n>=10?'The crater is bubbling…':n>=5?'Something is glowing inside…':'Sleeping in a strawberry sky';}
+function begin(){n=streak=record=practiced=0;order=shuffled(words);world?.reset();newWord()}
+function newWord(){mode='word';retry=false;changeScene();meter();$('chapter').textContent=['01 · Strawberry Foothills','02 · Bubblegum Crater','03 · Stardust Summit'][Math.floor(n/5)]+'  /  '+(n+1)+' of 15';$('headline').textContent='Hear it. Spell it.';$('prompt').textContent='Say the word out loud, then type it.';$('flash').textContent='';show('study',false);show('typeRow',true);show('actions',true);show('next',false);$('answer').value='';sayStatus('');$('answer').focus();speak(order[n][0])}
+function hideStudy(){if(mode!=='study')return;mode='word';show('study',false);show('typeRow',true);$('answer').value='';$('answer').focus();$('headline').textContent='Try from memory.';$('prompt').textContent='Say it one more time, then type it.';}
+function correct(){streak++;record=Math.max(streak,record);const w=order[n][0];n++;stopVoice();meter();chime(n===15);world?.hit(n===15);sayStatus('');if(n===15){mode='end';changeScene();$('total').textContent=(practiced?practiced+' practiced '+(practiced===1?'word':'words')+' mastered! ':'Every word on the first try! ')+'Best streak: '+record+'.';$('again').focus();setTimeout(()=>{if(mode==='end')speak('win')},820);return}mode='won';show('study',false);show('typeRow',false);show('actions',false);show('next',true);$('headline').textContent=n===5?'The crater glows!':n===10?'The lava is bubbling!':'Spark collected!';$('prompt').textContent=streak>=3?streak+' in a row! Your dragon is on a roll.':'That spark is headed straight for the crater.';$('flash').textContent=w+' ✓';$('next').focus();}
+$('spell').onsubmit=e=>{e.preventDefault();if(mode!=='word')return;const a=$('answer').value.trim().toLowerCase();if(!a){sayStatus('Type a guess when you’re ready.');return}if(a===order[n][0]){correct();return}if(!retry){practiced++;retry=true}streak=0;mode='study';$('headline').textContent='A little shelter.';$('prompt').textContent='Your sparks are safe here. Look, hide, then spell it again.';$('studyWord').textContent=order[n][0];show('study',true);show('typeRow',false);$('hideWord').focus();speak('hint')};
+$('hideWord').onclick=hideStudy;$('listen').onclick=()=>{if(n<15)speak(order[n][0])};
+$('intro').onclick=()=>speak('intro');$('start').onclick=begin;$('next').onclick=newWord;$('again').onclick=()=>{stopVoice();mode='welcome';n=0;changeScene();meter();world?.reset();$('start').focus()};$('replay').onclick=()=>{chime(true);world?.hit(true)};
+$('motion').onclick=()=>{gentle=!gentle;$('motion').textContent=gentle?'Gentle motion on':'Gentle motion off'};
+document.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{pet=+b.dataset.pet;for(const o of document.querySelectorAll('[data-pet]'))o.setAttribute('aria-pressed',o===b);world?.setPet(pet);world?.wave()});
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='r'&&(mode==='word'||mode==='study')){e.preventDefault();speak(order[n][0])}});
+showVoice();meter();changeScene();
+function makeWorld(){
+ const T=THREE, holder=$('stage'), scene=new T.Scene(), cam=new T.PerspectiveCamera(37,1,.1,70);
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ renderer.domElement.setAttribute('aria-hidden','true');holder.prepend(renderer.domElement);holder.dataset.render='three';
+ scene.add(new T.HemisphereLight(0xfff4ff,0x592e77,2.7));
+ const sun=new T.DirectionalLight(0xffddbb,3.0);sun.position.set(-5,9,6);scene.add(sun);
+ const rim=new T.DirectionalLight(0xffaadb,2.5);rim.position.set(3,6,-8);scene.add(rim);
+ const kiln=new T.PointLight(0xff509e,.1,8,1.45);kiln.position.set(-.1,3.9,-.55);scene.add(kiln);
+ const land=new T.Group();land.position.y=-.35;scene.add(land);
+ const matte=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.74,...extra});
+ const sphere=new T.SphereGeometry(1,20,14), low=new T.IcosahedronGeometry(1,0), candyGeo=new T.OctahedronGeometry(1,0);
+ let seed=1771;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ function mesh(g,m,p,x,y,z,sx=1,sy=sx,sz=sx){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o}
+ const ball=(m,p,x,y,z,a,b=a,c=a)=>mesh(sphere,m,p,x,y,z,a,b,c);
+ const cylinder=(a,b,h,col,p,x,y,z)=>mesh(new T.CylinderGeometry(a,b,h,40),col,p,x,y,z);
+ const ring=(r,t,m,p,x,y,z)=>{const o=mesh(new T.TorusGeometry(r,t,9,48),m,p,x,y,z);o.rotation.x=-Math.PI/2;return o};
+ const icing=matte(0xffa5bc), base=matte(0xb4518b,{flatShading:true}), soil=matte(0x68385e), cloudMat=matte(0xffe9f6), petals=[0xffcbe6,0xffcd8a,0xa4e9d3,0xd9bcff].map(v=>matte(v));
+ cylinder(4.68,4.13,.64,base,land,0,-.58,0);cylinder(4.62,4.69,.25,icing,land,0,-.22,0);
+ cylinder(3.95,2.0,1.22,soil,land,0,-1.45,0);
+ ring(4.56,.09,matte(0xffd1d6),land,0,-.08,0);
+ const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=128;const sc=shadowCanvas.getContext('2d');const sh=sc.createRadialGradient(64,64,6,64,64,63);sh.addColorStop(0,'rgba(78,31,99,0.45)');sh.addColorStop(1,'rgba(78,31,99,0)');sc.fillStyle=sh;sc.fillRect(0,0,128,128);
+ const shadow=mesh(new T.PlaneGeometry(12,9),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}),land,0,-2.24,0);shadow.rotation.x=-Math.PI/2;
+ for(let i=0;i<26;i++){const a=i*Math.PI*2/26;ball(petals[i%4],land,4.63*Math.cos(a),-.38,4.63*Math.sin(a),.17,.13,.17)}
+ const mountain=new T.Group();mountain.position.set(-.1,0,-.55);land.add(mountain);
+ const pts=[[0,-.05],[2.96,-.05],[2.78,.30],[2.32,.67],[1.95,1.25],[1.6,1.93],[1.22,2.65],[1.03,2.91],[.82,2.96],[.64,2.76],[.60,2.10],[0,2.10]].map(v=>new T.Vector2(...v));
+ const volcanoMat=matte(0xffffff,{vertexColors:true,flatShading:true});const craterGeo=new T.LatheGeometry(pts,34);
+ const pos=craterGeo.attributes.position,col=[],rgb=new T.Color();
+ for(let i=0;i<pos.count;i++){const y=pos.getY(i),a=Math.atan2(pos.getZ(i),pos.getX(i));rgb.set(y>2.44+.16*Math.sin(a*5)?0xf991aa:y>1.48+.14*Math.sin(a*6)?0xb15d94:y>.48?0x884787:0x79427b);rgb.multiplyScalar(.94+.07*Math.cos(a*8));col.push(rgb.r,rgb.g,rgb.b)}
+ craterGeo.setAttribute('color',new T.Float32BufferAttribute(col,3));mesh(craterGeo,volcanoMat,mountain,0,0,0);
+ const lavaMat=matte(0xff6b99,{emissive:0xff2c6a,emissiveIntensity:.18});
+ const lava=cylinder(.72,.65,.14,lavaMat,mountain,0,2.23,0);ring(.88,.09,matte(0xffc1cc),mountain,0,2.93,0);
+ const flows=[];
+ for(let k=0;k<3;k++){const a=[.55,1.89,2.46][k],path=new T.CatmullRomCurve3([[.94,2.98,a],[1.24,2.46,a+.19],[1.61,1.86,a-.04],[1.97,1.18,a+.15],[2.47,.48,a+.12]].map(([r,y,b])=>new T.Vector3(r*Math.cos(b),y,r*Math.sin(b))));
+  const o=mesh(new T.TubeGeometry(path,31,.091,8,false),lavaMat,mountain,0,0,0);o.visible=false;flows.push(o)
+ }
+ const stem=matte(0x699c95), frosting=matte(0xffe6d5);
+ for(let i=0;i<18;i++){const a=rand()*Math.PI*2,r=3.09+rand()*1.22,x=Math.cos(a)*r,z=Math.sin(a)*r;if(x>1.2&&z>1.2)continue;
+ const h=.14+rand()*.68;ball(stem,land,x,h*.48,z,.07,h*.53,.07);
+ if(i%3===0){ball(petals[i%4],land,x,h,z,h*.54,h*.35,h*.54);for(let j=0;j<4;j++){let ang=j*1.57;ball(frosting,land,x+Math.cos(ang)*h*.31,h*1.18,z+Math.sin(ang)*h*.31,.035)}}
+ else {const gem=mesh(candyGeo,petals[i%4],land,x,h,z,.17,.27,.17);gem.rotation.y=rand()*6}
+ }
+ const moons=[];const smat=matte(0xffd388,{emissive:0xff9b58,emissiveIntensity:.33});const stars=[];
+ function makeStar(){const s=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.46:1,a=Math.PI/2+i*Math.PI/5;const x=r*Math.cos(a),y=r*Math.sin(a);i?s.lineTo(x,y):s.moveTo(x,y)}return new T.ExtrudeGeometry(s,{depth:.11,bevelEnabled:true,bevelThickness:.08,bevelSize:.085,bevelSegments:2,steps:1});}
+ const starGeo=makeStar();
+ for(let j=0;j<15;j++){const a=j*2.10;const o=mesh(starGeo,smat,land,Math.cos(a)*3.25,.48+Math.sin(a*.7)*.3,Math.sin(a)*3.25,.16);o.visible=false;stars.push(o)}
+ for(let j=0;j<36;j++){const a=rand()*6.28,r=5+rand()*5;const o=mesh(j%3?candyGeo:starGeo,petals[j%4],scene,Math.cos(a)*r,-1+rand()*8,Math.sin(a)*r,.045+rand()*.1);o.rotation.z=a;moons.push(o)}
+ const clouds=[];
+ for(const [x,y,z,s] of [[-6,2.0,-2,.83],[5.8,3.0,-4,1],[4.9,-1,3,.7],[-6,4.4,-6,.66],[-4.8,-1.0,2,.8]]){const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(s);scene.add(g);for(let j=0;j<5;j++)ball(cloudMat,g,(j-2)*.37,.08+((j+1)%3)*.15,0,.60,.30+rand()*.18,.38);clouds.push([g,x,y])}
+ const dragonAnchor=new T.Group();dragonAnchor.position.set(2.35,.17,2.38);land.add(dragonAnchor);
+ const dragon=new T.Group();dragon.scale.setScalar(1.17);dragonAnchor.add(dragon);
+ const body=matte(0xf38db7), belly=matte(0xffdec1), accents=matte(0xffc3db), eye=matte(0x39223f), light=matte(0xffffff), cheek=matte(0xef629e);
+ ball(body,dragon,0,.61,0,.62,.63,.51);
+ ball(belly,dragon,0,.52,.36,.38,.42,.19);
+ const face=new T.Group();dragon.add(face);face.position.set(0,1.18,.14);
+ ball(body,face,0,.21,0,.71,.64,.57);
+ ball(accents,face,0,.015,.42,.35,.225,.23);
+ for(const d of [-1,1]){
+ const eyeGroup=new T.Group();face.add(eyeGroup);eyeGroup.position.set(d*.291,.25,.46);
+ ball(eye,eyeGroup,0,0,0,.099,.139,.062);ball(light,eyeGroup,-.025,.048,.049,.032,.037,.022);ball(light,eyeGroup,.024,-.039,.052,.015);
+ ball(cheek,face,d*.465,.052,.406,.112,.060,.041);
+ ball(body,face,d*.45,.63,-.015,.22,.37,.16).rotation.z=-d*.36;
+ ball(accents,face,d*.49,.67,.085,.10,.22,.066).rotation.z=-d*.36;
+ ball(belly,face,d*.23,.75,-.055,.107,.205,.111).rotation.z=-d*.11;
+ ball(body,dragon,d*.46,.14,.31,.25,.23,.31);
+ const arm=ball(body,dragon,d*.52,.57,.29,.18,.26,.19);arm.rotation.z=d*.52;
+ }
+ const smile=new T.CatmullRomCurve3([new T.Vector3(-.13,-.015,.608),new T.Vector3(0,-.065,.651),new T.Vector3(.13,-.015,.608)]);
+ mesh(new T.TubeGeometry(smile,12,.017,6,false),eye,face,0,0,0);
+ const wings=[];
+ for(const d of [-1,1]){const g=new T.Group();g.position.set(d*.47,.71,-.19);dragon.add(g);g.rotation.z=d*.25;
+  ball(accents,g,d*.3,.16,-.04,.43,.31,.082).rotation.z=d*.55;
+  ball(accents,g,d*.21,-.05,-.055,.28,.19,.097).rotation.z=d*.40;
+  ball(belly,g,d*.25,.105,.032,.29,.17,.050).rotation.z=d*.48;wings.push(g)}
+ const tail=new T.CatmullRomCurve3([[.26,.35,-.26],[.54,.26,-.52],[.82,.41,-.71],[.86,.64,-.76]].map(v=>new T.Vector3(...v)));
+ mesh(new T.TubeGeometry(tail,18,.115,8,false),body,dragon,0,0,0);mesh(starGeo,smat,dragon,.86,.65,-.75,.15);
+ const colors=[[0xf38db7,0xffbfdc,0xefa1a9],[0x76d9bd,0xb9f1da,0xf9a1ad],[0xa597f2,0xd8c5ff,0xe995ca]];
+ function setPet(i){body.color.setHex(colors[i][0]);accents.color.setHex(colors[i][1]);cheek.color.setHex(colors[i][2]);}
+ let angle=.18,goal=.18,distance=16,lookY=.7,dragging=false,startX=0,lastX=0,tap=0,pop=0,flashAt=0,burst=[],flight=[],fireworkTwinkle=[];
+ const v=new T.Vector3();
+ function spray(big){const count=big?(gentle?32:185):(gentle?9:26);for(let i=0;i<count;i++){const m=petals[i%4],o=mesh(i%4?candyGeo:starGeo,i%5?m:smat,land,-.1,3.03,-.55,.04+rand()*(big?.15:.11));const a=rand()*6.28, h=rand()*(big?4.6:2.3)+.85,r=rand()*(big?3.0:1.25);burst.push({o,x:Math.cos(a)*r,y:h,z:Math.sin(a)*r,age:-rand()*(big?.78:.13),life:big?2.0+rand()*.65:1.22+rand()*.38});}}
+ function hit(big){flashAt=performance.now();pop=flashAt;goal+=gentle?0:(big?.32:.09);const o=mesh(starGeo,smat,land,2.35,1.7,2.38,.26);flight.push({o,t:0,big});if(big&&fireworkTwinkle.length===0){for(let j=0;j<20;j++){const a=j*2.4,h=.3+(j%7)*.62;const o=mesh(starGeo,smat,land,Math.sin(a)*4,h,Math.cos(a)*4,.10+(j%4)*.025);fireworkTwinkle.push({o,a,h,j});}}}
+ function reset(){goal=.18;for(const p of [...burst,...flight,...fireworkTwinkle])land.remove(p.o);burst=[];flight=[];fireworkTwinkle=[];pop=flashAt=0;}
+ function orbit(){goal+=Math.PI*.54}
+ $('orbit').onclick=orbit;
+ const cv=renderer.domElement;
+ cv.addEventListener('pointerdown',e=>{dragging=true;startX=lastX=e.clientX;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(dragging){goal+=(lastX-e.clientX)*.009;lastX=e.clientX}});
+ cv.addEventListener('pointercancel',()=>dragging=false);
+ cv.addEventListener('pointerup',e=>{if(dragging&&Math.abs(e.clientX-startX)<6){tap=performance.now();if(mode==='end'){spray(true);chime(true)}else if(sound)chime(false)}dragging=false});
+ function resize(){const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.69?57:cam.aspect<1.05?49:41;cam.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(holder);resize();
+ let last=performance.now();
+ function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.04);last=now;const t=now/1000,fill=n/15;
+ angle+=(goal-angle)*(gentle?1:.075);const narrow=cam.aspect<.88;
+ const since=(now-flashAt)/1000, active=mode!=='welcome', victory=mode==='end';
+ const snap=(gentle||!flashAt)?0:Math.max(0,1-since/(victory?1.7:.8));
+ const goalRange=(narrow?16.1:14.3)-(active?(narrow?1.0:1.6)+fill*(narrow?.5:1.45):0)-snap*(victory?.9:.7)+(victory&&since>2.1?2.0:0);
+ distance+=(goalRange-distance)*(gentle?1:.06);
+ lookY+=((victory&&since<1.9?1.15:active?.35:-.0)-lookY)*(gentle?1:.065);
+ cam.position.set(Math.sin(angle)*distance,(narrow?7.1:7.2)+fill*.65+snap*.32,Math.cos(angle)*distance);cam.lookAt(0,lookY,0);
+ kiln.intensity=.4+fill*12+snap*20;
+ const hop=now-Math.max(tap,pop);dragon.position.y=gentle?0:.055*Math.sin(t*3)+Math.max(0,1-hop/710)*Math.abs(Math.sin(hop/124))*.62;
+ dragon.rotation.y=angle-.15;face.rotation.z=gentle?0:.036*Math.sin(t*2.1);
+ wings.forEach((g,i)=>{g.rotation.y=(i?1:-1)*(gentle?0:.42*Math.sin(t*(hop<650?17:5)))});
+ for(const [g,x,y] of clouds){g.position.x=x+(gentle?0:.26*Math.sin(t*.6+x));g.position.y=y+(gentle?0:.125*Math.cos(t*.8+x));}
+ lava.position.y=2.24+.49*fill+(gentle?0:.028*Math.sin(t*(2+fill*5)));lavaMat.emissiveIntensity=.17+.7*fill;
+ flows.forEach((m,i)=>m.visible=n>=[5,9,13][i]);stars.forEach((m,i)=>{m.visible=i<n;m.rotation.y=gentle?angle:t*.8+i;});
+ for(let i=flight.length-1;i>=0;i--){const p=flight[i];p.t+=dt*(gentle?7:2.25);const s=Math.min(1,p.t);p.o.position.set(2.35*(1-s)-.1*s,1.7*(1-s)+3.03*s+(gentle?0:1.62*Math.sin(Math.PI*s)),2.38*(1-s)-.55*s);p.o.rotation.y=t*9;if(s===1){land.remove(p.o);flight.splice(i,1);spray(p.big)}}
+ for(let i=burst.length-1;i>=0;i--){const p=burst[i];p.age+=dt;const a=p.age;p.o.visible=a>=0;if(a>p.life){land.remove(p.o);burst.splice(i,1);continue}if(a<0)continue;const phy=gentle?.66:a;p.o.position.set(-.1+phy*p.x,Math.max(.28,3.03+phy*p.y-2.9*phy*phy),-.55+p.z*phy);p.o.rotation.set(phy*2,phy*5,phy*3)}
+ for(const p of fireworkTwinkle){p.o.rotation.y=gentle?angle:t+p.j;p.o.position.y=p.h+(gentle?0:.17*Math.sin(t*2+p.j))}
+ renderer.render(scene,cam);
+ }
+ requestAnimationFrame(tick);return{hit,reset,setPet,wave:()=>{tap=performance.now()}};
+}
+try{world=makeWorld()}catch(e){ console.warn('3D not available',e);show('fallback',true);show('orbit',false) }
+</script></body></html>

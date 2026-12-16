@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{--cream:#fff5dd;--night:#122b33;color:var(--cream);background:var(--night);font:16px/1.4 'Segoe UI',Arial,sans-serif;color-scheme:dark}
+body{overflow:hidden;overscroll-behavior:none;margin:0;user-select:none}
+#view,#shade,main{position:fixed;inset:0;height:100%;width:100%}
+#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+main,#shade{pointer-events:none}button,dialog,select,input{pointer-events:auto}
+#shade{background:linear-gradient(180deg,rgba(14,26,48,.4),transparent 35%,transparent 59%,rgba(6,18,31,.68));transition:opacity 1.2s}
+svg{display:inline-block;width:23px;height:23px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;flex:none}
+button,select,#sendQuest{font:inherit;cursor:pointer;color:var(--cream);background:rgba(14,36,48,.52);border:1px solid #fffae664;display:inline-flex;align-items:center;justify-content:center;gap:.65em;border-radius:40px;min-height:49px;padding:.72em 1.52em;font-weight:550;letter-spacing:.008em;transition:background .22s,color .22s,box-shadow .22s;backdrop-filter:blur(14px);-webkit-tap-highlight-color:transparent}
+button:hover,#sendQuest:hover{background:rgba(14,36,48,.84)}.cream{color:#1d3237;background:var(--cream);border-color:transparent;box-shadow:0 5px 24px #001c3228}
+.cream:hover{background:white;box-shadow:0 6px 25px #ffd8a96e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffbd85;outline-offset:5px}
+.tools{position:absolute;display:flex;align-items:center;gap:12px;top:max(24px,4.5vh,env(safe-area-inset-top))}.left{left:4vw}.right{right:4vw}
+.mark{width:52px;height:38px;stroke-width:2.2;filter:drop-shadow(0 1px 5px #1e192447)}
+#clock{font-size:17px;font-variant-numeric:tabular-nums;font-weight:500;text-shadow:1px 1px 4px #001526}
+.tools button,.x,#reset,#end{width:48px;min-height:48px;padding:0;background:#1c293b3b;border-color:#fff5dd70}
+.tools button:hover,.x:hover,#reset:hover,#end:hover{background:#192737b8}
+#hero,#front,#player,#complete,#waiting,#guide{position:absolute;left:50%;transform:translateX(-50%);text-align:center;transition:opacity .7s}
+#hero{top:10%;text-shadow:0 2px 34px #461e2855}
+.kicker{text-transform:uppercase;letter-spacing:.3em;font-weight:550;font-size:clamp(12px,1.07vw,17px);white-space:nowrap}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06;margin:0}
+h1{letter-spacing:-.049em;font-size:clamp(56px,min(10vw,15vh),182px)}
+#front{bottom:6.5%;width:95%}.buttons{display:flex;align-items:center;justify-content:center;gap:14px}
+#front button{font-size:17px;min-height:57px;padding:1em 1.7em}
+#front .cream svg{width:20px}
+.caption{margin:18px auto 0;font-size:16px;color:white;text-shadow:0 1px 7px #001624,0 1px 20px #001a2c}
+#player{bottom:5.5%;white-space:nowrap}#pauseBtn{min-width:142px}
+#guide{top:28%;font:italic 36px Georgia,serif;white-space:nowrap;text-shadow:0 1px 12px #162336}
+#complete{top:50%;transform:translate(-50%,-50%);width:94vw;text-shadow:0 2px 25px #10192a}
+#complete h2{font-size:clamp(53px,8vw,126px);margin:12px 0 45px;letter-spacing:-.045em}
+#progress{position:absolute;bottom:0;left:0;width:0;height:3px;background:#ffe3ac;opacity:.8}
+#waiting{top:42%}#waiting span{display:block;margin:auto;width:42px;height:42px;border:2px solid #ffedcc55;border-top-color:#fff4da;border-radius:50%;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body:not([data-mode=load]) #waiting,body:not([data-mode=home]) :is(#front,#hero),body:not([data-mode=done]) #complete,body:not(:is([data-mode=play],[data-mode=paused])) :is(#guide,#player,#progress),[data-mode=load] nav{display:none}
+[data-mode=play] #shade{opacity:0}[data-mode=paused] #shade,[data-mode=done] #shade{background:rgba(11,24,36,.41)}
+.auto{transition:opacity .65s!important}
+.quiet[data-mode=play] .auto{opacity:0;visibility:hidden}
+.quiet[data-mode=play] #view{cursor:none}
+dialog{color:var(--cream);width:min(460px,93vw);border:1px solid #f9edcb45;border-radius:26px;padding:32px;background:#102933fa;box-shadow:0 28px 110px #04151c66;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(6,16,28,.42);backdrop-filter:blur(8px)}
+dialog h2{font-size:42px;letter-spacing:-.035em}
+dialog .x{position:absolute;right:22px;top:23px;min-height:40px;width:40px}
+dialog p{color:#d9e0dc;line-height:1.5;margin:14px 0 19px}
+dialog .help{font-size:15px;color:#bbccc9}
+dialog label{display:block;margin:16px 0 9px;font-weight:600}
+dialog output{float:right}
+select,.full,input{width:100%}select{border-radius:10px;background:#1c3941;padding:.6em .8em;font-weight:400}
+input{margin:5px 0;accent-color:#ffcf95;cursor:pointer}
+@media(max-width:650px){
+ #hero{top:17%}h1{font-size:17vw}.kicker{font-size:12px;letter-spacing:.23em}
+ #front button{font-size:15px;min-height:52px;padding:.8em 1.24em}.buttons{gap:9px}.caption{font-size:15px;max-width:90%}
+ .tools{top:3.6%}.left{left:6vw}.right{right:6vw}#guide{font-size:29px}
+ dialog{padding:26px 22px}
+}
+@media(max-height:510px) and (min-aspect-ratio:1/1){
+ #hero{top:5%}h1{font-size:14vh}.kicker{font-size:11px}#front{bottom:4%}
+ #front button{font-size:15px;min-height:46px;padding:.57em 1.3em}.caption{margin-top:8px;font-size:14px}
+ .tools{top:5%}#guide{top:21%}
+}
+
+#guide{top:46%;text-shadow:0 1px 3px #101729,0 1px 12px #041a27,0 1px 22px #101932}
+#guide:not(:empty)::before{content:"";position:absolute;inset:-85% -47%;background:radial-gradient(ellipse at center,#15223865,transparent 69%);z-index:-1}
+.headset main,.headset #shade{display:none}
+@media(max-height:510px){#guide{top:43%;font-size:28px}}
+
+#sendQuest{pointer-events:auto;text-decoration:none;font-size:17px;min-height:57px;padding:1em 1.7em}
+#sendQuest:focus-visible{outline:3px solid #ffbd85;outline-offset:5px}
+#front [hidden]{display:none!important}
+@media(max-width:650px),(max-height:510px){#front button,#sendQuest{font-size:15px;padding:.8em 1.02em;min-height:49px}}
+@media(max-width:430px){#front button,#sendQuest{padding:.8em .92em;gap:.42em;font-size:14px}#front .buttons{gap:8px}}
+@media(max-width:345px){#front button,#sendQuest{padding:.78em .65em}#front svg{width:17px}}

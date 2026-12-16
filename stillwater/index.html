@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102634">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Stillwater · A lakeside meditation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23132938' width='64' height='64' rx='16'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%23ffbf85'/%3E%3Cpath stroke='white' stroke-width='3' d='M9 40h46M19 48h26'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="load">
+<canvas id="view" aria-label="A still mountain lake at sunset. Drag to look around."></canvas>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-2 2-1l14 8q2 1 0 2L7 21q-2 1-2-1z"/></symbol>
+<symbol id="vr" viewBox="0 0 24 24"><path d="M2 9q0-3 3-3h14q3 0 3 3v7q0 2-2 2h-3c-3 0-2.5-4-5-4s-2 4-5 4H4q-2 0-2-2Z"/><circle cx="7" cy="11.5" r="1.4"/><circle cx="17" cy="11.5" r="1.4"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 11v2m5-4v6m5-5v4m5-5 6 6m-6 0 6-6"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="center" viewBox="0 0 24 24"><path d="M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<div id="shade"></div>
+<main>
+<div class="tools left auto"><svg class="mark" viewBox="0 0 60 44" aria-label="Stillwater"><path d="M2 27c9 5 19-5 28 0s19-5 28 0M10 34c6 4 13-4 20 0s13-4 20 0M20 41c5-3 13 3 20 0M13 21a17 17 0 0 1 34 0M20 20a10 10 0 0 1 20 0"/></svg><span id="clock"></span></div>
+<nav class="tools right auto" aria-label="Session settings">
+<button id="soundBtn" aria-label="Mute sound" title="Sound on"><svg><use href="#sound"/></svg></button>
+<button id="settings" aria-label="Session settings" title="Session settings"><svg><use href="#tune"/></svg></button>
+</nav>
+<header id="hero"><div class="kicker">20-minute meditation</div><h1>Stillwater</h1></header>
+<div id="front">
+ <div class="buttons">
+  <button class="cream" id="begin"><svg><use href="#play"/></svg><span>Begin session</span></button>
+  <button id="enter"><svg><use href="#vr"/></svg><span>Enter VR</span></button>
+ <a id="sendQuest" hidden rel="noopener noreferrer" href="https://www.oculus.com/open_url/?url=https%3A%2F%2Ftrujillo1234.github.io%2Fstillwater%2F"><svg><use href="#vr"/></svg><span>Send to Quest</span></a>
+ </div>
+ <p class="caption" id="caption">Follow the lotus, or breathe at your own pace.</p>
+</div>
+<div id="guide" aria-live="off"></div>
+<div id="player" class="buttons auto">
+ <button id="reset" aria-label="Center view" title="Center view"><svg><use href="#center"/></svg></button>
+ <button class="cream" id="pauseBtn" aria-label="Pause" title="Pause"><svg><use href="#pause"/></svg><span>Pause</span></button>
+ <button id="end" aria-label="End session" title="End session"><svg><use href="#close"/></svg></button>
+</div>
+<div id="complete"><p class="kicker">20 minutes complete</p><h2>Welcome back.</h2><button class="cream" id="home">Return to lake</button></div>
+<div id="waiting" role="status"><span></span><p>Preparing the lake…</p></div>
+<div id="progress"></div>
+</main>
+<dialog id="prefs">
+<button class="x" aria-label="Close settings" data-close><svg><use href="#close"/></svg></button>
+<h2>Settle in</h2>
+<p>Sit comfortably and look straight ahead. The view stays still as the light changes over the lake.</p>
+<label for="pace">Breathing guide</label>
+<select id="pace">
+ <option value="slow">4 seconds in, 6 seconds out</option>
+ <option value="even">4 seconds in, 4 seconds out</option>
+ <option value="free">No guide</option>
+</select>
+<p>Let the flower open as you breathe in and close as you breathe out. Choose a rhythm that feels comfortable.</p>
+<label for="volume">Soundscape <output id="level">55%</output></label>
+<input id="volume" type="range" min="0" max="100" value="55">
+<p class="help">Drag to look around. Press Space to pause. In VR, tap the trigger to pause or resume. Hold it for two seconds and release to leave VR.</p>
+<button data-close class="cream full">Done</button>
+</dialog>
+<dialog id="vrhelp">
+<button class="x" aria-label="Close" data-close><svg><use href="#close"/></svg></button>
+<h2>On your Quest</h2>
+<p id="reason"></p><p>Open this page directly in your headset browser, sit facing forward, then select <strong>Enter VR</strong> and allow immersive mode.</p>
+<p>Tap either trigger to pause or resume. Hold for two seconds and release to leave VR.</p>
+<button class="cream full" id="copy">Copy site link</button>
+</dialog>
+<noscript>Enable JavaScript to visit the lake.</noscript>
+<script src="three.js"></script><script src="peaks.js"></script><script src="land.js"></script><script src="atmosphere.js"></script><script src="blossom.js"></script><script src="sound.js"></script><script src="visit.js"></script>
+</body></html>
